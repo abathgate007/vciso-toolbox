@@ -1,0 +1,2 @@
+# vCISO Toolbox charter — v1.0
+Build a reusable, evidence-based security implementation system for startups without a full-time CISO. Deliver three strategies per canonical capability, coherent reference stacks, then deployment and operating playbooks. Framework crosswalks are on demand. No client secrets or production data in shared research. Success: 455 capabilities researched, 1,365 profile records reviewed, traceable sources, sustainable costs, and documented residual risks. Owner and approval authority: Pal. Research is not deployment or certification.

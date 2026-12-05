@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vCISO capability dataset",
+  "type": "object",
+  "required": [
+    "metadata",
+    "sources",
+    "domains",
+    "capabilities"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "use",
+          "url"
+        ]
+      }
+    },
+    "domains": {
+      "type": "array"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domain_id",
+          "domain",
+          "capability",
+          "objective",
+          "applicability",
+          "default_priority",
+          "starter",
+          "assessment_question",
+          "evidence",
+          "lean_approach",
+          "tool_category",
+          "dependencies",
+          "owner",
+          "cadence",
+          "metric",
+          "automation",
+          "csf_category",
+          "cis_controls",
+          "source_ids",
+          "mapping_status",
+          "reference_review_date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}-[0-9]{3}$"
+          },
+          "domain_id": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default_priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "starter": {
+            "enum": [
+              "Yes",
+              "No"
+            ]
+          },
+          "assessment_question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lean_approach": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dependencies": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cadence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1
+          },
+          "automation": {
+            "enum": [
+              "Low",
+              "Medium",
+              "High"
+            ]
+          },
+          "csf_category": {
+            "enum": [
+              "GV.OC",
+              "GV.RM",
+              "GV.RR",
+              "GV.PO",
+              "GV.OV",
+              "GV.SC",
+              "ID.AM",
+              "ID.RA",
+              "ID.IM",
+              "PR.AA",
+              "PR.AT",
+              "PR.DS",
+              "PR.PS",
+              "PR.IR",
+              "DE.CM",
+              "DE.AE",
+              "RS.MA",
+              "RS.AN",
+              "RS.CO",
+              "RS.MI",
+              "RC.RP",
+              "RC.CO"
+            ]
+          },
+          "cis_controls": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18
+            },
+            "uniqueItems": true
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F[0-9]{2}$"
+            },
+            "uniqueItems": true
+          },
+          "mapping_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference_review_date": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

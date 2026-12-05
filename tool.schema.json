@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "enum": [
+          "draft",
+          "reviewed",
+          "approved",
+          "refresh_required"
+        ]
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url",
+            "verified_date",
+            "claim"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "verified_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "claim": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "review_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "tool_id": {
+        "type": "string",
+        "pattern": "^TOOL-[A-Z0-9-]+$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1
+      },
+      "license": {
+        "type": "string",
+        "minLength": 1
+      },
+      "commercial_use": {
+        "enum": [
+          "allowed",
+          "restricted",
+          "unknown"
+        ]
+      },
+      "pricing": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hosting": {
+        "type": "string",
+        "minLength": 1
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "integrations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "limitations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "maintenance": {
+        "type": "string",
+        "minLength": 1
+      },
+      "security_notes": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "version",
+      "status",
+      "sources",
+      "review_date",
+      "tool_id",
+      "name",
+      "edition",
+      "license",
+      "commercial_use",
+      "pricing",
+      "hosting",
+      "features",
+      "integrations",
+      "limitations",
+      "maintenance",
+      "security_notes"
+    ],
+    "additionalProperties": false
+  }
+}
